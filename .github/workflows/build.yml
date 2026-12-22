@@ -38,6 +38,7 @@ jobs:
   build-macos:
     name: Build macOS (${{ matrix.arch }})
     needs: test
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
@@ -69,6 +70,7 @@ jobs:
   build-windows:
     name: Build Windows (x64)
     needs: test
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
