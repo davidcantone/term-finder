@@ -58,15 +58,15 @@ def _extract_xml_notes(
 def _collect_table_blocks(table, table_label: str, base_order: int) -> list[tuple[str, int, str]]:
     """Collect cell text from a Word table (including nested tables)."""
     blocks: list[tuple[str, int, str]] = []
-    seen_cells: set[int] = set()
+    # Store actual _tc XML element references (not id()) so Python cannot reuse memory addresses
+    seen_tcs: set[object] = set()
 
     for r_idx, row in enumerate(table.rows, start=1):
         for c_idx, cell in enumerate(row.cells, start=1):
-            # Merged cells share the same underlying XML element; avoid duplicate hits
-            cell_id = id(cell._tc)
-            if cell_id in seen_cells:
+            tc = cell._tc
+            if tc in seen_tcs:
                 continue
-            seen_cells.add(cell_id)
+            seen_tcs.add(tc)
 
             cell_text = "\n".join(p.text for p in cell.paragraphs if p.text.strip())
             if cell_text.strip():

@@ -138,8 +138,9 @@ def test_launchers_license_and_workflow_valid() -> None:
     assert workflow.is_file()
     assert license_file.is_file()
 
-    check = subprocess.run(["bash", "-n", str(mac_launcher)], capture_output=True, text=True)
-    assert check.returncode == 0, check.stderr
+    if sys.platform != "win32":
+        check = subprocess.run(["bash", "-n", str(mac_launcher)], capture_output=True, text=True)
+        assert check.returncode == 0, check.stderr
 
     win_bytes = win_launcher.read_bytes()
     assert b"\r\n" in win_bytes
