@@ -51,7 +51,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="term-finder",
         description=(
-            "Search a folder of documents (PDF, DOCX, WebVTT, Markdown, HTML) "
+            "Search a folder of documents (PDF, DOCX, XLSX, WebVTT, Markdown, HTML) "
             "100%% offline and export matches to an Excel (.xlsx) report."
         ),
     )

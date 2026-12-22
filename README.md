@@ -26,6 +26,7 @@ Compatible with **macOS** (Apple Silicon M1–M4 and Intel) and **Windows 10 / 1
 | --- | --- | --- | --- |
 | **PDF** | `.pdf` | `p. N` | Fast extraction via PyMuPDF; detects scanned pages (`page without text (scanned)`); skips & reports encrypted/corrupt PDFs; optional offline Tesseract OCR |
 | **Word** | `.docx` | `para. N`, `table T (row R, col C)`, `header/footer`, `footnote N` | Searches body paragraphs, tables, headers, footers, footnotes, and endnotes |
+| **Excel** | `.xlsx` | `sheet 'Name', cell B12` | Searches all sheets (including hidden) using cached formula values (`data_only=True`); skips Term Finder's own reports; reports corrupt/password-protected workbooks |
 | **WebVTT Subtitles** | `.vtt` (incl. `*.cc.vtt`, `*.en.vtt`) | `HH:MM:SS` | Strips `<c>` / `<v Speaker>` tags and matches phrases spanning consecutive cues |
 | **Markdown** | `.md`, `.markdown` | `line N` | Matches multi-line and hyphenated phrases while reporting exact starting line numbers |
 | **HTML** | `.htm`, `.html` | `line N` | Extracts visible text only (skips `<script>`/`<style>`), decodes entities, handles charset `<meta>` / UTF-8 / CP1252 |
@@ -74,7 +75,7 @@ Compatible with **macOS** (Apple Silicon M1–M4 and Intel) and **Windows 10 / 1
 
 ## How to Use (Desktop GUI)
 
-1. **Choose folder & formats**: click **Choose folder…** to pick the folder containing your documents (subfolders are scanned automatically). Check or uncheck any of the 5 formats (all are checked by default).
+1. **Choose folder & formats**: click **Choose folder…** to pick the folder containing your documents (subfolders are scanned automatically). Check or uncheck any of the 6 formats (all are checked by default).
 2. **Enter terms**: type words or phrases, **one per line**, or click **Load from .txt…** to import a list.
 3. **Matching & options**:
    - **Case-insensitive and accent-insensitive by default** (e.g., `articulo` matches `artículo`, `resume` matches `résumé`, `lease` matches `LEASE`).
@@ -89,7 +90,7 @@ Compatible with **macOS** (Apple Silicon M1–M4 and Intel) and **Windows 10 / 1
 
 The generated `.xlsx` workbook contains **3 sheets**:
 
-1. **`Matches`**: one row per hit with `Term`, `File` (relative path), `Format`, `Location` (`p. 3`, `00:12:34`, `para. 12`, `line 40`), `Order` (numeric sort key), and `Context` (~1 sentence around the match).
+1. **`Matches`**: one row per hit with `Term`, `File` (relative path), `Format`, `Location` (`p. 3`, `sheet 'Clauses', cell C2`, `00:12:34`, `para. 12`, `line 40`), `Order` (numeric sort key), and `Context` (~1 sentence around the match).
 2. **`Summary`**: scan metadata, a **Matches by term and file** count matrix with totals, and a highlighted **Terms with zero matches** section.
 3. **`Scanned & errors`**: lists encrypted/corrupt files that were safely skipped, and any scanned PDF pages reported as `page without text (scanned)`.
 
@@ -131,7 +132,7 @@ $env:PYTHONPATH="src"
   --output .\results.xlsx
 ```
 
-Filter specific formats with `--formats pdf docx vtt md html` or view all flags with `--help`.
+Filter specific formats with `--formats pdf docx xlsx vtt md html` or view all flags with `--help`.
 
 ---
 

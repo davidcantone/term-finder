@@ -65,6 +65,30 @@ def test_cli_format_filter(tmp_path: Path) -> None:
     assert wb["Matches"].cell(2, 4).value == "00:00:05"
 
 
+def test_cli_format_filter_xlsx(tmp_path: Path) -> None:
+    out_xlsx = tmp_path / "cli_xlsx_only.xlsx"
+    rc = run_cli(
+        [
+            "--folder",
+            str(SAMPLES_DIR),
+            "--terms",
+            "articulo 15",
+            "--formats",
+            "xlsx",
+            "--output",
+            str(out_xlsx),
+            "--workers",
+            "1",
+            "--no-open",
+        ]
+    )
+    assert rc == 0
+    wb = load_workbook(out_xlsx)
+    assert wb["Matches"].max_row == 2
+    assert wb["Matches"].cell(2, 3).value == "XLSX"
+    assert wb["Matches"].cell(2, 4).value == "sheet 'Hidden Audit', cell B2"
+
+
 def test_open_file_in_os_cross_platform(tmp_path: Path) -> None:
     dummy = tmp_path / "results.xlsx"
     dummy.write_bytes(b"xlsx")

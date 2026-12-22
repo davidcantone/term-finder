@@ -39,7 +39,7 @@ def test_excel_report_structure_and_contents(tmp_path: Path) -> None:
         assert isinstance(ws_matches.cell(row, 4).value, str)
         assert isinstance(ws_matches.cell(row, 5).value, int)
         assert len(str(ws_matches.cell(row, 6).value)) > 10
-    assert seen_formats == {"PDF", "DOCX", "VTT", "MD", "HTML"}
+    assert seen_formats == {"PDF", "DOCX", "XLSX", "VTT", "MD", "HTML"}
 
     # Sheet 2: Summary
     ws_sum = wb["Summary"]

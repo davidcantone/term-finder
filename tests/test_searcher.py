@@ -20,6 +20,7 @@ def test_search_all_formats_in_samples() -> None:
     report = search_folder(SAMPLES_DIR, terms, SearchOptions(workers=1))
 
     expected_files = {
+        "compliance_tracker.xlsx",
         "corrupt_file.pdf",
         "lease_agreement.pdf",
         "meeting_transcript.en.vtt",
@@ -33,7 +34,7 @@ def test_search_all_formats_in_samples() -> None:
     assert report.zero_hit_terms() == ["reverse mortgage"]
 
     formats_matched = {h.format_label for h in report.hits}
-    assert formats_matched == {"PDF", "DOCX", "VTT", "MD", "HTML"}
+    assert formats_matched == {"PDF", "DOCX", "XLSX", "VTT", "MD", "HTML"}
 
     assert len(report.scanned_pages) == 1
     assert report.scanned_pages[0].file_rel_path == "scanned_appendix.pdf"

@@ -126,7 +126,7 @@ def _build_matches_sheet(wb: Workbook, report: SearchReport) -> None:
     ws.column_dimensions["A"].width = 24
     ws.column_dimensions["B"].width = 34
     ws.column_dimensions["C"].width = 9
-    ws.column_dimensions["D"].width = 22
+    ws.column_dimensions["D"].width = 30
     ws.column_dimensions["E"].width = 10
     ws.column_dimensions["F"].width = 82
 
@@ -403,6 +403,7 @@ def write_excel_report(report: SearchReport, output_path: str | Path) -> Path:
     target.parent.mkdir(parents=True, exist_ok=True)
 
     wb = Workbook()
+    wb.properties.creator = "Term Finder"
     _build_matches_sheet(wb, report)
     _build_summary_sheet(wb, report)
     _build_issues_sheet(wb, report)

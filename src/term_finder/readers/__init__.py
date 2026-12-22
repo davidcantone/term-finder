@@ -10,10 +10,12 @@ from .html_reader import HtmlReader
 from .markdown_reader import MarkdownReader
 from .pdf_reader import PdfReader
 from .vtt_reader import VttReader
+from .xlsx_reader import XlsxReader
 
 _READERS: list[FormatReader] = [
     PdfReader(),
     DocxReader(),
+    XlsxReader(),
     VttReader(),
     MarkdownReader(),
     HtmlReader(),

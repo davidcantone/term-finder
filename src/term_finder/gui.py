@@ -135,15 +135,24 @@ class TermFinderApp:
 
         formats_row = ttk.Frame(folder_frame)
         formats_row.pack(fill=tk.X)
-        ttk.Label(formats_row, text="Include formats:").pack(side=tk.LEFT, padx=(0, 10))
+        ttk.Label(formats_row, text="Include formats:").grid(
+            row=0, column=0, sticky=tk.W, padx=(0, 12), pady=2
+        )
         self.format_checkbuttons: list[ttk.Checkbutton] = []
-        for reader in available_readers():
+        cols_per_row = 3
+        for idx, reader in enumerate(available_readers()):
             chk = ttk.Checkbutton(
                 formats_row,
                 text=reader.display_name,
                 variable=self.format_vars[reader.format_id],
             )
-            chk.pack(side=tk.LEFT, padx=(0, 12))
+            chk.grid(
+                row=idx // cols_per_row,
+                column=(idx % cols_per_row) + 1,
+                sticky=tk.W,
+                padx=(0, 18),
+                pady=2,
+            )
             self.format_checkbuttons.append(chk)
 
         # Step 2: Terms

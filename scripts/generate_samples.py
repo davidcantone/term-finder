@@ -1,4 +1,4 @@
-"""Generate fake, non-sensitive sample documents across all 5 supported formats."""
+"""Generate fake, non-sensitive sample documents across all 6 supported formats."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pymupdf
 from docx import Document
+from openpyxl import Workbook
 
 
 def _create_text_pdf(path: Path, pages: list[str]) -> None:
@@ -164,8 +165,51 @@ def _create_sample_html(path: Path) -> None:
     path.write_text(content, encoding="utf-8")
 
 
+def _create_sample_xlsx(path: Path) -> None:
+    """Create a sample Excel (.xlsx) workbook with visible and hidden sheets."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    wb = Workbook()
+
+    ws_clauses = wb.active
+    ws_clauses.title = "Clauses"
+    ws_clauses.append(["Reference", "Topic", "Notes"])
+    ws_clauses.append(
+        [
+            "CL-01",
+            "Commercial Lease Agreement",
+            "Annual renewal schedule for the commercial lease agreement.",
+        ]
+    )
+    ws_clauses.append(
+        [
+            "CL-02",
+            "Indemnification",
+            "Standard indemnification cap applies per section 2.",
+        ]
+    )
+    ws_clauses.append(
+        [
+            "CL-03",
+            "Applicants",
+            "Each candidate must attach an updated résumé before review.",
+        ]
+    )
+
+    ws_hidden = wb.create_sheet(title="Hidden Audit")
+    ws_hidden.sheet_state = "hidden"
+    ws_hidden.append(["Audit Item", "Detail"])
+    ws_hidden.append(
+        [
+            "Force Majeure Check",
+            "Verify force majeure notice window under artículo 15.",
+        ]
+    )
+
+    wb.save(path)
+
+
 def generate_all_samples(target_dir: Path) -> None:
-    """Generate sample files for all 5 supported formats in `target_dir`."""
+    """Generate sample files for all 6 supported formats in `target_dir`."""
     target_dir.mkdir(parents=True, exist_ok=True)
 
     _create_text_pdf(
@@ -213,6 +257,7 @@ def generate_all_samples(target_dir: Path) -> None:
     corrupt_path.write_bytes(b"%PDF-1.4\ntruncated invalid pdf payload for testing\n")
 
     _create_sample_docx(target_dir / "service_contract.docx")
+    _create_sample_xlsx(target_dir / "compliance_tracker.xlsx")
     _create_sample_vtt(target_dir / "meeting_transcript.en.vtt")
     _create_sample_markdown(target_dir / "policy_notes.md")
     _create_sample_html(target_dir / "terms_of_service.html")
