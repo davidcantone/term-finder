@@ -1,0 +1,18 @@
+# Python virtual environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Packaging and build outputs (PyInstaller)
+build/
+dist/
+*.spec
+*.egg-info/
+
+# OS metadata and local Excel outputs
+.DS_Store
+Thumbs.db
+term_finder_results_*.xlsx
