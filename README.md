@@ -37,9 +37,9 @@ Compatible with **macOS** (Apple Silicon M1–M4 and Intel) and **Windows 10 / 1
 
 ### Option A — Download the Prebuilt App (Recommended)
 
-1. Open [GitHub Releases](https://github.com/davidcantone/term-finder/releases) and download the `.zip` for your Mac:
-   - Apple Silicon (M1/M2/M3/M4): `Term-Finder-macOS-arm64.zip`
-   - Intel Mac: `Term-Finder-macOS-x86_64.zip`
+1. Open [GitHub Releases](https://github.com/davidcantone/term-finder/releases) and download the macOS `.zip`:
+   - **All Macs (Intel & Apple Silicon M1–M4 via Rosetta 2)**: `Term-Finder-macOS-x86_64.zip`
+   - **Apple Silicon native (when available on the Release)**: `Term-Finder-macOS-arm64.zip`
 2. Double-click the `.zip` to extract **`Term Finder.app`** and drag it into **Applications**.
 3. **First launch (macOS Gatekeeper notice)**:
    - Because this app is not notarized via the Mac App Store, macOS may say it cannot verify the developer.
